@@ -25,5 +25,6 @@ __pycache__
 
 # old documentation
 ZOld
+tests/
 
 # end of .gitignore
