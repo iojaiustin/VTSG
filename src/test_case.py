@@ -15,6 +15,17 @@ from src.synthesize_code import make_assign, get_indent, fix_indents
 from src.macro_expand import macro_expand
 import src.generator # for resetUID()
 
+
+# Context-fit safety matrix: some (filter, sink) PAIRS have a safety that depends on the
+# COMBINATION, which is_safe_selection()'s per-component disjunction cannot express (an
+# escaper may be adequate in a quoted sink but not an unquoted one). Key =
+# (filter.module_description, sink.module_description); value True=safe, False=unsafe.
+INTERACTION_SAFETY = {
+    ("func_mysql_real_escape", "select_from-concatenation_simple_quote"): True,
+    ("func_mysql_real_escape", "select_from-concatenation_no_quote"):     False,
+}
+
+
 class TestCase(object):
     """TestCase class
 
@@ -70,6 +81,24 @@ class TestCase(object):
         for c in self.complexity_list:
             self._executed = self._executed and c.is_executed()
 
+
+    def interaction_safety(self, filter_sample, sink_sample):
+        """Context-fit safety for (filter, sink) pairs the per-component disjunction in
+        is_safe_selection() cannot express. Returns True (safe) / False (unsafe) / None
+        (fall through to the default logic). Keyed on quote-context, so it covers every
+        sink parent (select_from / join / multiple_select / …), not one literal name."""
+        if filter_sample is None:
+            return None
+        fmd = filter_sample.module_description
+        smd = sink_sample.module_description
+        ESCAPERS = {"func_mysql_real_escape", "func_mysqli_real_escape"}
+        if fmd in ESCAPERS:
+            if "simple_quote" in smd:             
+                return True     
+            if "no_quote" in smd:
+                return False
+            return None
+
     def is_safe_selection(self):
         """
         Return true if the final source code is safe, false otherwise.
@@ -78,6 +107,17 @@ class TestCase(object):
             is safe and no input, executed filter, or sink is unsafe.
         * False else
         """
+
+		# Context-fit interaction override (INTERACTION_SAFETY): decide (filter, sink)
+        # pairs whose safety depends on the combination; the disjunction below cannot
+        # represent filter×sink interaction. Absent pair -> fall through to default.
+
+        
+        override = self.interaction_safety(self.filter, self.sink)
+        if override is not None:
+            return override
+
+        
         safe_input = False
         if self.input:
             safe_input = self.input.is_safe(self.sink.flaw_type)  # input is safe

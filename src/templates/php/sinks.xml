@@ -411,4 +411,21 @@
     <exec_type>SQL</exec_type>
   </sample>
 
+  <sample>
+    <path>
+      <dir>select_from</dir>
+      <dir>concatenation_no_quote</dir>
+    </path>
+    <flaw_type flaw_group="OWASP_injection">CWE_89</flaw_type>
+    <comment>construction : concatenation without quotes (bare numeric position)</comment>
+    <imports></imports>
+    <code>
+        {{flaw}}
+        $query = "SELECT * FROM users WHERE id = ". {{in_var_name}};
+    </code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>SQL</exec_type>
+  </sample>
+
 </sink>
