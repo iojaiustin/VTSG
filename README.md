@@ -1,6 +1,6 @@
 # VTSG - sanitizer-adequacy fork
 
-Fork of NIST's [Vulnerability Test Suite Generator](https://github.com/NIST-ITL/VTSG),
+Fork of NIST's [Vulnerability Test Suite Generator](https://github.com/usnistgov/VTSG),
 extended to emit **sanitizer-adequacy** training data.
 
 Upstream VTSG generates *detection* corpora: each case is safe or unsafe, and
