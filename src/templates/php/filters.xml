@@ -538,4 +538,18 @@ else
     <output_type>string</output_type>
   </sample>
 
+  <sample>
+    <path>
+      <dir>func_mysqli_real_escape</dir>
+    </path>
+    <comment>sanitize : mysqli_real_escape_string (sound only inside a quoted string)</comment>
+    <flaws>
+        <flaw flaw_type="CWE_89" safe="0" unsafe="0"/>
+    </flaws>
+    <imports></imports>
+    <code>{{out_var_name}} = mysqli_real_escape_string($link, {{in_var_name}});</code>
+    <input_type>string</input_type>
+    <output_type>string</output_type>
+  </sample>
+
 </filtering>
