@@ -85,19 +85,45 @@ class TestCase(object):
     def interaction_safety(self, filter_sample, sink_sample):
         """Context-fit safety for (filter, sink) pairs the per-component disjunction in
         is_safe_selection() cannot express. Returns True (safe) / False (unsafe) / None
-        (fall through to the default logic). Keyed on quote-context, so it covers every
-        sink parent (select_from / join / multiple_select / …), not one literal name."""
+        (fall through to default). Keyed on context substrings in the module descriptions,
+        so it is framework/name agnostic. Dispatched per CWE on the sink's flaw_type."""
         if filter_sample is None:
             return None
         fmd = filter_sample.module_description
         smd = sink_sample.module_description
-        ESCAPERS = {"func_mysql_real_escape", "func_mysqli_real_escape"}
-        if fmd in ESCAPERS:
-            if "simple_quote" in smd:             
-                return True     
-            if "no_quote" in smd:
-                return False
+        cwe = sink_sample.flaw_type or ""
+
+        # CWE-89: *_real_escape_string is sound ONLY inside a quoted SQL string.
+        if cwe == "CWE_89":
+            ESCAPERS = {"func_mysql_real_escape", "func_mysqli_real_escape"}
+            if fmd in ESCAPERS:
+                if "simple_quote" in smd:
+                    return True
+                if "no_quote" in smd:
+                    return False
             return None
+
+        # CWE-79: an HTML encoder's adequacy = (quote flag) x (output context).
+        if cwe == "CWE_79":
+            full = "entquotes" in fmd                                  # ENT_QUOTES: escapes ' and "
+            none = "noquotes" in fmd                                   # ENT_NOQUOTES: escapes neither
+            dq = (("htmlspecialchars" in fmd or "htmlentities" in fmd) # default / ENT_COMPAT: " only
+                  and not full and not none)
+            if not (full or dq or none):
+                return None                                            # raw / no_encoding -> disjunction (unsafe)
+            # output context, from the sink module description
+            if "script" in smd or "event" in smd:
+                return False                                           # HTML-encoding never neutralises JS
+            if "attr_no_quote" in smd:
+                return False                                           # unquoted attribute: no encoder helps
+            if "attr_single" in smd:
+                return True if full else False                         # ' escaped only by ENT_QUOTES  <-- the cell
+            if "attr_double" in smd:
+                return False if none else True                         # " escaped by full and dq, not none
+            if "body" in smd:
+                return True                                            # < > & escaped by every encoder (incl. none)
+            return None
+        return None
 
     def is_safe_selection(self):
         """

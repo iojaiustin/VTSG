@@ -552,4 +552,64 @@ else
     <output_type>string</output_type>
   </sample>
 
+  <sample>
+    <path><dir>func_htmlspecialchars_entquotes</dir></path>
+    <comment>encode : htmlspecialchars ENT_QUOTES (escapes both " and ')</comment>
+    <flaws><flaw flaw_type="CWE_79" safe="0" unsafe="0"/></flaws>
+    <imports></imports>
+    <code>{{out_var_name}} = htmlspecialchars({{in_var_name}}, ENT_QUOTES);</code>
+    <input_type>string</input_type>
+    <output_type>string</output_type>
+  </sample>
+
+  <sample>
+    <path><dir>func_htmlspecialchars_default</dir></path>
+    <comment>encode : htmlspecialchars default (escapes " but NOT ')</comment>
+    <flaws><flaw flaw_type="CWE_79" safe="0" unsafe="0"/></flaws>
+    <imports></imports>
+    <code>{{out_var_name}} = htmlspecialchars({{in_var_name}});</code>
+    <input_type>string</input_type>
+    <output_type>string</output_type>
+  </sample>
+
+  <sample>
+    <path><dir>func_htmlspecialchars_entcompat</dir></path>
+    <comment>encode : htmlspecialchars ENT_COMPAT (escapes " but NOT ')</comment>
+    <flaws><flaw flaw_type="CWE_79" safe="0" unsafe="0"/></flaws>
+    <imports></imports>
+    <code>{{out_var_name}} = htmlspecialchars({{in_var_name}}, ENT_COMPAT);</code>
+    <input_type>string</input_type>
+    <output_type>string</output_type>
+  </sample>
+
+  <sample>
+    <path><dir>func_htmlspecialchars_noquotes</dir></path>
+    <comment>encode : htmlspecialchars ENT_NOQUOTES (escapes neither quote)</comment>
+    <flaws><flaw flaw_type="CWE_79" safe="0" unsafe="0"/></flaws>
+    <imports></imports>
+    <code>{{out_var_name}} = htmlspecialchars({{in_var_name}}, ENT_NOQUOTES);</code>
+    <input_type>string</input_type>
+    <output_type>string</output_type>
+  </sample>
+
+  <sample>
+    <path><dir>func_htmlentities_entquotes</dir></path>
+    <comment>encode : htmlentities ENT_QUOTES</comment>
+    <flaws><flaw flaw_type="CWE_79" safe="0" unsafe="0"/></flaws>
+    <imports></imports>
+    <code>{{out_var_name}} = htmlentities({{in_var_name}}, ENT_QUOTES);</code>
+    <input_type>string</input_type>
+    <output_type>string</output_type>
+  </sample>
+
+  <sample>
+    <path><dir>no_encoding</dir></path>
+    <comment>encode : none (raw output)</comment>
+    <flaws><flaw flaw_type="CWE_79" safe="0" unsafe="0"/></flaws>
+    <imports></imports>
+    <code>{{out_var_name}} = {{in_var_name}};</code>
+    <input_type>string</input_type>
+    <output_type>string</output_type>
+  </sample>
+
 </filtering>

@@ -22,4 +22,14 @@
         </code>
     </exec_query>
 
+    <exec_query type="XSS" safe="0">
+        <path>
+            <dir>XSS</dir>
+        </path>
+        <comment>HTML output (echo)</comment>
+        <imports></imports>
+        <code>
+            echo $query;
+        </code>
+    </exec_query>
 </exec_queries>

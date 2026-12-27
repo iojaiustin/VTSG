@@ -496,4 +496,172 @@
     <exec_type>SQL</exec_type>
   </sample>
 
+  <sample>
+    <path><dir>echo</dir><dir>body_text</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : HTML body text (interpolation)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<div>{{in_var_name}}</div>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>body_concat</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : HTML body text (concatenation)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<div>" . {{in_var_name}} . "</div>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>body_bare</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : bare value echoed into body</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = {{in_var_name}};
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>attr_single_quote</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : single-quoted attribute (interpolation)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<a href='{{in_var_name}}'>link</a>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>attr_single_quote_concat</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : single-quoted attribute (concatenation)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<a href='" . {{in_var_name}} . "'>link</a>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>attr_double_quote</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : double-quoted attribute (interpolation)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<input value=\"{{in_var_name}}\">";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>attr_double_quote_concat</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : double-quoted attribute (concatenation, single-quoted PHP string)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = '<input value="' . {{in_var_name}} . '">';
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>attr_no_quote</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : unquoted attribute (interpolation)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<input value={{in_var_name}}>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>script_string_single</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : JS single-quoted string literal</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<script>var a='{{in_var_name}}';</script>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>script_string_double</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : JS double-quoted string literal</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<script>var a=\"{{in_var_name}}\";</script>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>script_block</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : raw value inside a script block</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<script>{{in_var_name}}</script>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
+  <sample>
+    <path><dir>echo</dir><dir>event_handler</dir></path>
+    <flaw_type flaw_group="XSS">CWE_79</flaw_type>
+    <comment>construction : inline event handler (JS context)</comment>
+    <imports></imports>
+    <code><![CDATA[
+        {{flaw}}
+        $query = "<button onclick='doThing({{in_var_name}})'>go</button>";
+    ]]></code>
+    <safety safe="0" unsafe="0"/>
+    <input_type>string</input_type>
+    <exec_type>XSS</exec_type>
+  </sample>
+
 </sink>
